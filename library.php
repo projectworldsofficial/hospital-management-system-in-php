@@ -229,6 +229,7 @@
     function getAllPatientDetail($appointment_no)
     {
         global $connection;
+        $appointment_no = (int) $appointment_no;
 
         return $connection->query("SELECT appointment_no, full_name, dob, weight, phone_no, address, medical_condition FROM patient_info, appointments where appointment_no=$appointment_no AND patient_info.patient_id = appointments.patient_id;");
     }
